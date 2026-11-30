@@ -8,7 +8,7 @@ const titles = { product: 'Product', 'lab-service': 'Lab Service' };
 export function Collection({ collection }: { collection: CollectionId }) {
   const site = useRouteLoaderData<Awaited<ReturnType<typeof content.site>>>('site')!;
   const entries = useLoaderData<Entry[]>();
-  const summary = collection === 'product' ? site.products.summary : site.lab.summary;
+  const summary = collection === 'product' ? site.products?.summary : site.lab?.summary;
 
   return (
     <>

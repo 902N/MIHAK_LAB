@@ -5,6 +5,11 @@ import BrandStory from './pages/BrandStory';
 import { Collection, CollectionDetail } from './pages/Collection';
 import Contact from './pages/Contact';
 import Home from './pages/Home';
+import AdminLayout from './pages/admin/AdminLayout';
+import Login from './pages/admin/Login';
+import ContentEditor from './pages/admin/ContentEditor';
+import { Dashboard, Inquiries } from './pages/admin/InquiryPages';
+import { editorGroups } from './pages/admin/fields';
 import { content } from './services/content';
 
 function RouteError() {
@@ -46,6 +51,16 @@ const router = createBrowserRouter([{
       { path: '*', loader: () => { throw new Response('Not found', { status: 404 }); } },
     ],
   }],
+}, {
+  path: '/admin',
+  Component: AdminLayout,
+  ErrorBoundary: RouteError,
+  children: [
+    { index: true, Component: Dashboard },
+    { path: 'login', Component: Login },
+    { path: 'inquiries', Component: Inquiries },
+    ...Object.keys(editorGroups).map((group) => ({ path: group, element: <ContentEditor key={group} group={group} /> })),
+  ],
 }]);
 
 export default function App() {
