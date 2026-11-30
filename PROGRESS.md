@@ -16,13 +16,6 @@
 - `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build` 통과
 - Chromium에서 320·390·768·1440px 너비로 공개 화면 7종과 404 경로 2종, 이미지, 메뉴 이동, 문의 양식 검증
 
-## 이어서 할 작업
-
-1. 공개 사이트 디자인 검토 및 피드백 반영
-2. Phase 3 관리자 로그인과 콘텐츠 관리 UI
-3. Phase 4 Supabase 마이그레이션, RLS, 인증, Storage, 임시저장·게시, 문의 전송·저장과 스팸 방지
-4. Phase 5 연동·권한 테스트 및 Phase 6 Vercel 시연 배포 검증
-
 ## Phase 3·4 완료
 
 - 관리자 로그인, 대시보드, 메뉴별 콘텐츠 편집, 초안과 게시, 공개 상태 및 순서 설정
