@@ -52,7 +52,7 @@ export default function AdminLayout() {
     setBusy(true);
     setError('');
     try {
-      const { error } = await backend().auth.signOut();
+      const { error } = await backend().auth.signOut({ scope: 'local' });
       if (error) throw error;
     } catch {
       setError('로그아웃에 실패했습니다. 다시 시도해 주세요.');
