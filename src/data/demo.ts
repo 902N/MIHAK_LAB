@@ -1,11 +1,11 @@
-import type { Entry } from '../types/content';
+import type { Entry, Site } from '../types/content';
 
 const hero = { src: '/images/ceramic-bowl.webp', alt: '햇빛이 비치는 석재 받침 위의 원형 도자기' };
 const paper = { src: '/images/folded-paper.webp', alt: '빛과 그림자가 교차하는 종이와 석고 표면' };
 const stone = { src: '/images/stone-study.webp', alt: '밝은 석재와 곡선형 도자기 소재' };
 const olive = { src: '/images/material-studio.webp', alt: '어두운 올리브색 공간에 놓인 나뭇가지와 소재' };
 
-export const demoSite = {
+export const demoSite: Site = {
   name: '미학연구소',
   englishName: 'MIHAK LAB',
   notice: '시연용 콘텐츠 · 공식 정보는 추후 등록됩니다.',
@@ -13,6 +13,7 @@ export const demoSite = {
   story: { summary: '브랜드가 지향하는 가치와 이야기를 소개하는 공간입니다.', image: paper },
   products: { summary: '형태와 질감을 중심으로 구성한 시연용 제품 컬렉션입니다.' },
   lab: { summary: '연구 분야와 프로젝트를 소개하는 공간입니다.', image: olive },
+  homeContact: { summary: '비즈니스 및 협업 문의를 위한 공간입니다.' },
   contact: {
     summary: '비즈니스 및 협업 문의를 위한 공간입니다.',
     address: '',
@@ -22,8 +23,8 @@ export const demoSite = {
     social: [] as { label: string; href: string }[],
   },
   storySections: [
-    { title: 'Form & Material', summary: '기업 소개와 브랜드 철학이 등록될 자리입니다.', image: paper },
-    { title: 'Vision & Values', summary: '브랜드의 비전과 핵심 가치가 등록될 자리입니다.', image: stone },
+    { id: 'form-material', title: 'Form & Material', summary: '기업 소개와 브랜드 철학이 등록될 자리입니다.', image: paper },
+    { id: 'vision-values', title: 'Vision & Values', summary: '브랜드의 비전과 핵심 가치가 등록될 자리입니다.', image: stone },
   ],
 };
 
