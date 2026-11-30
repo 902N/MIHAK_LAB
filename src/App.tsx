@@ -1,3 +1,53 @@
+import { createBrowserRouter, isRouteErrorResponse, RouterProvider, useRouteError } from 'react-router-dom';
+import { Action, PageIntro } from './components/Editorial';
+import Layout from './components/Layout';
+import BrandStory from './pages/BrandStory';
+import { Collection, CollectionDetail } from './pages/Collection';
+import Contact from './pages/Contact';
+import Home from './pages/Home';
+import { content } from './services/content';
+
+function RouteError() {
+  const error = useRouteError();
+  const missing = isRouteErrorResponse(error) && error.status === 404;
+  return (
+    <section className="error-page">
+      <PageIntro title={missing ? '404' : 'Something went wrong'}
+        subtitle={missing ? '요청하신 페이지를 찾을 수 없습니다.' : '페이지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'} />
+      <div className="shell"><Action to="/">홈으로 돌아가기</Action></div>
+    </section>
+  );
+}
+
+const router = createBrowserRouter([{
+  id: 'site',
+  loader: content.site,
+  Component: Layout,
+  HydrateFallback: () => <p className="shell loading" role="status">불러오는 중…</p>,
+  ErrorBoundary: RouteError,
+  children: [{
+    ErrorBoundary: RouteError,
+    children: [
+      { index: true, loader: () => content.list('product'), Component: Home },
+      { path: 'brand-story', Component: BrandStory },
+      { path: 'contact', Component: Contact },
+      ...(['product', 'lab-service'] as const).flatMap((collection) => [
+        { path: collection, loader: () => content.list(collection), element: <Collection collection={collection} /> },
+        {
+          path: collection + '/:id',
+          loader: async ({ params }: { params: { id?: string } }) => {
+            const entry = await content.entry(collection, params.id ?? '');
+            if (!entry) throw new Response('Not found', { status: 404 });
+            return entry;
+          },
+          element: <CollectionDetail collection={collection} />,
+        },
+      ]),
+      { path: '*', loader: () => { throw new Response('Not found', { status: 404 }); } },
+    ],
+  }],
+}]);
+
 export default function App() {
-  return <main><h1>미학연구소</h1></main>;
+  return <RouterProvider router={router} />;
 }
