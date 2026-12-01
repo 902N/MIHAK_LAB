@@ -3,13 +3,6 @@ import { Action, StoryBlock } from '../components/Editorial';
 import { supabase } from '../lib/supabase';
 import type { Site } from '../types/content';
 
-const grainSteps = [
-  ['쌀 세척 및 수분 조절', 'prepare'],
-  ['기능성 액상 내부 함침', 'infuse'],
-  ['성분 고정화 및 건조', 'dry'],
-  ['미학연구소 기능성 쌀', 'finish'],
-];
-
 export default function BrandStory() {
   const site = useRouteLoaderData<Site>('site')!;
 
@@ -32,16 +25,8 @@ export default function BrandStory() {
             <h3>천연물 기반 기능성 추출물 제조</h3>
             <p>영양성분 비파괴 저온 추출 프로세스</p>
           </figcaption>
-          <div className="extraction-diagram" aria-hidden="true">
-            <svg viewBox="0 0 440 108" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M22 19h70L67 45v22H48V45z M27 25h60 M57 67v9h15l9-11 10 11 10-11 10 11 10-11 10 11h16" />
-              <rect x="147" y="44" width="99" height="47" rx="11" />
-              <path d="M154 71c17-13 29 12 49-1s33 0 36 0M246 68h31l11-13 12 13 12-13 12 13 12-13 12 13h20" />
-              <rect x="368" y="25" width="51" height="66" rx="6" />
-              <path d="M377 48h33m-33 28h33m-26-18v9m10-9v9m10-9v9" />
-              <circle cx="394" cy="36" r="3" />
-            </svg>
-          </div>
+          <img className="extraction-diagram" src="/images/brand-extraction.svg" width="510" height="144"
+            alt="깔때기에서 시작해 냉각관과 추출조를 거쳐 병에 모이는 저온 추출 공정" />
           <p className="brand-figure-note">안개분무 저온(20–25 °C) 추출 · 자체 구축 설비 활용</p>
         </figure>
 
@@ -50,14 +35,15 @@ export default function BrandStory() {
             <h3>영양 성분 함침 및 고정화 공정 설계</h3>
             <p>기능성 성분 내부 함침·고정화 프로세스</p>
           </figcaption>
-          <ol className="grain-steps">
-            {grainSteps.map(([label, stage]) => (
-              <li key={stage}>
-                <span className={'grain grain-' + stage} aria-hidden="true" />
-                <span>{label}</span>
-              </li>
-            ))}
-          </ol>
+          <div className="grain-diagram">
+            <img src="/images/brand-grain-stages.svg" width="600" height="107" alt="" />
+            <ol className="grain-steps">
+              <li>쌀 세척 및<br />배유조직 이완</li>
+              <li>기능성 액상<br />내부 함침</li>
+              <li>성분 고정화<br />및 건조</li>
+              <li>미학연구소<br />기능성 쌀</li>
+            </ol>
+          </div>
         </figure>
 
         <div className="brand-figure brand-ingredients">
