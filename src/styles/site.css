@@ -291,3 +291,67 @@ h2 { font-size: clamp(2.75rem, 5.8vw, 5.3rem); letter-spacing: -.045em; }
   .catalog-intro { align-items: start; flex-direction: column; }
   .catalog-product { grid-template-columns: minmax(0, 1fr); }
 }
+
+.brand-story { --brand-green: #486341; }
+.brand-opening {
+  display: grid;
+  place-items: center;
+  min-height: clamp(28rem, 73svh, 42rem);
+  padding-block: 4rem;
+  background: #f1efe4;
+  text-align: center;
+  word-break: keep-all;
+}
+.brand-opening .shell { max-width: 64rem; }
+.brand-opening h1 {
+  margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
+  color: var(--brand-green);
+  font: 750 clamp(1.6rem, 4vw, 3.8rem)/1.2 var(--font-sans);
+  letter-spacing: -.055em;
+}
+.brand-opening p { font-size: clamp(1rem, 2.05vw, 1.65rem); font-weight: 550; line-height: 1.7; }
+.brand-opening p + p { margin-top: .5rem; }
+.brand-process { display: grid; gap: 1.2rem; max-width: 58rem; padding-block: clamp(3rem, 7vw, 6rem); }
+.brand-process h2 {
+  margin-bottom: 1rem;
+  font: 700 clamp(1.35rem, 3.4vw, 2.4rem)/1.5 var(--font-sans);
+  letter-spacing: -.035em;
+  word-break: keep-all;
+}
+.brand-process h2 em { color: var(--brand-green); font-style: normal; }
+.brand-figure { padding: clamp(1.25rem, 4vw, 2.25rem); border: 1px solid var(--color-line); background: #fffefa; }
+.brand-figure h3, .brand-ingredients caption {
+  color: var(--color-ink);
+  font: 700 clamp(1rem, 2.3vw, 1.4rem)/1.4 var(--font-sans);
+  text-align: left;
+}
+.brand-figure figcaption p, .brand-figure-note { margin-top: .3rem; color: var(--brand-green); font-size: .86rem; }
+.extraction-diagram, .grain-diagram { width: min(100%, 42rem); margin: 1.2rem auto; }
+.extraction-diagram, .grain-diagram img { display: block; height: auto; }
+.grain-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.2rem, 2vw, .85rem); }
+.grain-steps li {
+  display: grid;
+  place-content: center;
+  min-height: 3.5rem;
+  padding: .35rem .2rem;
+  border: 1px solid #dce6d4;
+  border-radius: .5rem;
+  background: #f6f8f2;
+  text-align: center;
+  font-size: clamp(.65rem, 1.6vw, .9rem);
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.brand-ingredients table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.brand-ingredients caption { margin-bottom: 1rem; }
+.brand-ingredients :is(th, td) { padding: .85rem 1rem; text-align: left; word-break: keep-all; }
+.brand-ingredients thead { background: #edf1e7; color: var(--brand-green); }
+.brand-ingredients tbody tr { border-bottom: 1px solid #e5e9de; }
+.brand-ingredients tbody th { width: 29%; font-weight: 650; }
+.brand-process > .action { justify-self: center; margin-top: 1rem; }
+
+@media (max-width: 640px) {
+  .brand-opening { min-height: 66svh; }
+  .brand-ingredients :is(th, td) { padding: .5rem; }
+}
