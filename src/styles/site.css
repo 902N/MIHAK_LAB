@@ -318,13 +318,41 @@ h2 { font-size: clamp(2.75rem, 5.8vw, 5.3rem); letter-spacing: -.045em; }
 
 .brand-story { --brand-green: #486341; }
 .brand-opening {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   place-items: center;
   min-height: clamp(28rem, 73svh, 42rem);
   padding-block: 4rem;
-  background: #f1efe4;
+  background:
+    radial-gradient(ellipse at 50% 35%, #fffdf4 0%, #f8f5e9 50%, transparent 83%),
+    linear-gradient(140deg, #ede5cd, #e7ead9 70%, #dbe1cd);
   text-align: center;
   word-break: keep-all;
+}
+.brand-opening::before, .brand-opening::after {
+  position: absolute;
+  z-index: -1;
+  width: clamp(10rem, 26vw, 26rem);
+  aspect-ratio: 1 / 1.9;
+  border-radius: 72% 46% 70% 42% / 68% 42% 74% 48%;
+  content: '';
+  pointer-events: none;
+}
+.brand-opening::before {
+  left: -7%;
+  bottom: -37%;
+  transform: rotate(-33deg);
+  background: linear-gradient(115deg, #fff8df, #e3cb91 73%, #ba9f68);
+  box-shadow: inset 1rem .3rem 2rem #fff8dbaa, .8rem 1.2rem 2.8rem #725f343b;
+}
+.brand-opening::after {
+  right: -8%;
+  top: -38%;
+  transform: rotate(33deg);
+  background: linear-gradient(132deg, #f8faeb, #cbd5b3 71%, #95a47c);
+  box-shadow: inset .6rem .1rem 2rem #fffbedb3, 1.2rem 1.4rem 3rem #53634144;
 }
 .brand-opening .shell { max-width: 64rem; }
 .brand-opening h1 {
@@ -352,11 +380,13 @@ h2 { font-size: clamp(2.75rem, 5.8vw, 5.3rem); letter-spacing: -.045em; }
 .brand-figure figcaption p, .brand-figure-note { margin-top: .3rem; color: var(--brand-green); font-size: .86rem; }
 .extraction-diagram, .grain-diagram { width: min(100%, 42rem); margin: 1.2rem auto; }
 .extraction-diagram, .grain-diagram img { display: block; height: auto; }
-.grain-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.2rem, 2vw, .85rem); }
+.grain-diagram img { width: 100%; }
+.grain-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .grain-steps li {
   display: grid;
   place-content: center;
   min-height: 3.5rem;
+  margin-inline: clamp(.1rem, 1vw, .45rem);
   padding: .35rem .2rem;
   border: 1px solid #dce6d4;
   border-radius: .5rem;
@@ -377,5 +407,7 @@ h2 { font-size: clamp(2.75rem, 5.8vw, 5.3rem); letter-spacing: -.045em; }
 
 @media (max-width: 640px) {
   .brand-opening { min-height: 66svh; }
+  .brand-opening::before { left: -19%; bottom: -34%; }
+  .brand-opening::after { right: -20%; top: -35%; }
   .brand-ingredients :is(th, td) { padding: .5rem; }
 }
