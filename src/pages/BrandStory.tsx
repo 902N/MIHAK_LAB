@@ -8,8 +8,8 @@ export default function BrandStory() {
 
   return (
     <div className="brand-story">
-      <section className="brand-opening">
-        <div className="shell">
+      <section className="shell brand-opening">
+        <div className="brand-opening-copy">
           <h1>밥을 줄이지 않고, 밥을 바꿉니다.</h1>
           <p>식단 관리의 실패는 의지 부족이 아닌 맛과 포만감의 부재 때문입니다.</p>
           <p>매일 먹는 백미의 즐거움은 그대로 지키고,</p>

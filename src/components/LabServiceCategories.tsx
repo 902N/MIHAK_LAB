@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 const categories = [
   {
     title: '성분분석',
@@ -38,10 +40,13 @@ export default function LabServiceCategories() {
     <ul className="lab-categories" aria-label="연구 서비스 분야">
       {categories.map(({ title, english, icon }) => (
         <li key={title}>
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.3"
+          <Link to={'/contact?' + new URLSearchParams({ subject: title + ' 문의' })}>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.3"
             strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
-          <h2>{title}</h2>
-          <p lang="en">{english}</p>
+            <h2>{title}</h2>
+            <p lang="en">{english}</p>
+            <span className="lab-category-action">문의하기 <span aria-hidden="true">↗</span></span>
+          </Link>
         </li>
       ))}
     </ul>

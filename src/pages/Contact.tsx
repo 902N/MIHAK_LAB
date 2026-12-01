@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { useRouteLoaderData } from 'react-router-dom';
+import { useRouteLoaderData, useSearchParams } from 'react-router-dom';
 import { PageIntro } from '../components/Editorial';
 import { supabase } from '../lib/supabase';
 import { submitInquiry } from '../services/cms';
@@ -9,6 +9,8 @@ type State = 'idle' | 'loading' | 'sent' | 'demo' | 'error';
 
 export default function Contact() {
   const site = useRouteLoaderData<Site>('site')!;
+  const [searchParams] = useSearchParams();
+  const subject = (searchParams.get('subject') ?? '').trim().slice(0, 160);
   const [state, setState] = useState<State>('idle');
   const pending = useRef(false);
   const { address, phone, email, hours, social, privacy } = site.contact;
@@ -38,23 +40,23 @@ export default function Contact() {
 
   return (
     <>
-      <PageIntro title="Contact" subtitle={site.contact.summary} />
+      <PageIntro title="Contact" subtitle={site.contact.summary || '제품과 분석, 연구 협업에 관해 문의해 주세요.'} />
       <div className="shell contact-layout detail-stack">
         <section className="contact-info">
-          <h2>연락처</h2>
+          <h2>{details.length || social.length ? '연락처' : '문의 안내'}</h2>
           <p>{site.name}</p>
           {details.length > 0
             ? <dl>{details.map(({ label, value, href }) => <div key={label}>
               <dt>{label}</dt><dd>{href ? <a href={href}>{value}</a> : value}</dd>
             </div>)}</dl>
-            : null}
+            : <p>관심 있는 제품이나 분석 항목, 프로젝트 목적을 알려주세요.</p>}
           {social.length > 0 && <ul>{social.map(({ label, href }) => <li key={href}><a href={href}>{label}</a></li>)}</ul>}
         </section>
         <section className="contact-panel">
           <h2>프로젝트 문의</h2>
-          {!supabase && <p>시연용 양식입니다. 예시 값을 사용해 주세요. 입력 내용은 전송되거나 저장되지 않습니다.</p>}
+          {!supabase && <p className="contact-notice">시연용 양식입니다. 예시 값을 사용해 주세요. 입력 내용은 전송되거나 저장되지 않습니다.</p>}
           {supabase && !privacy?.trim() ? <p>온라인 문의는 준비 중입니다.</p> :
-            <form className="contact-form" onChange={() => { if (!pending.current) setState('idle'); }} onSubmit={submit}>
+            <form className="contact-form" aria-busy={state === 'loading'} onChange={() => { if (!pending.current) setState('idle'); }} onSubmit={submit}>
               <label>이름 (필수) <input name="name" required maxLength={80} autoComplete={supabase ? 'name' : 'off'} /></label>
               <label>소속 또는 회사명 <input name="organization" maxLength={120} autoComplete={supabase ? 'organization' : 'off'} /></label>
               <label>이메일 (필수) <input name="email" required type="email" maxLength={254} autoComplete={supabase ? 'email' : 'off'} /></label>
@@ -65,11 +67,11 @@ export default function Contact() {
                   <option>비즈니스</option><option>협업</option><option>기타</option>
                 </select>
               </label>
-              <label className="full-field">문의 제목 (필수) <input name="subject" required maxLength={160} /></label>
+              <label className="full-field">문의 제목 (필수) <input name="subject" key={subject} defaultValue={subject} required maxLength={160} /></label>
               <label className="full-field">문의 내용 (필수) <textarea name="message" required rows={5} maxLength={3000} /></label>
               <div className="form-trap" aria-hidden="true"><label>웹사이트<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
               {privacy && <details id="privacy" className="full-field" open>
-                <summary>개인정보 수집 및 이용 안내</summary><p className="admin-multiline">{privacy}</p>
+                <summary>개인정보 수집 및 이용 안내</summary><p className="contact-privacy">{privacy}</p>
               </details>}
               <label className="consent full-field"><input type="checkbox" name="consent" required />
                 개인정보 수집 및 이용 동의{!supabase && ' (시연)'}</label>

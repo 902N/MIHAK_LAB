@@ -6,8 +6,8 @@
     <path id="kernel" d="M0 0c22 15 31 47 21 70-7 17-22 22-34 8C-28 60-20 24 0 0Z"/>
     <path id="drop" d="M0 0c-4 7-6 12-2 15 5 2 8-5 2-15Z"/>
   </defs>
-  <g fill="url(#arrow)"><use href="#arrow-shape" x="99"/><use href="#arrow-shape" x="264"/><use href="#arrow-shape" x="420"/></g>
-  <g transform="translate(65 14)">
+  <g fill="url(#arrow)"><use href="#arrow-shape" x="117"/><use href="#arrow-shape" x="267"/><use href="#arrow-shape" x="417"/></g>
+  <g transform="translate(72 14)">
     <use href="#kernel" fill="url(#grain)"/>
     <path d="M0 6c-8 20-15 46-10 67" fill="none" stroke="#fff6c7" stroke-width="3"/>
     <g fill="#78b0df">
@@ -15,17 +15,17 @@
       <use href="#drop" x="-17" y="10"/><use href="#drop" x="9" y="16"/><use href="#drop" x="20" y="24"/><use href="#drop" x="-6" y="28"/>
     </g>
   </g>
-  <g transform="translate(218 7)">
+  <g transform="translate(224 7)">
     <path d="M-39 49q0-9 8-5l25 10 38-19q7-4 7 5v49q0 7-7 7h-64q-7 0-7-7Z" fill="#c28a43"/>
     <use href="#kernel" transform="scale(1 1.11)" fill="url(#grain)"/>
     <path d="M0 5c15 28 20 58 3 84-11-9-19-24-17-43Z" fill="#fff0a0" opacity=".65"/>
   </g>
-  <g transform="translate(370 10) rotate(-16)">
+  <g transform="translate(365 10) rotate(-16)">
     <use href="#kernel" transform="scale(.85 .98)" fill="url(#grain)"/>
     <path d="M-1 20C-12 10-10 0-3-9-5 4-6 10-1 20Z" fill="#61965c"/>
     <path d="M3 23c14-2 18 15 11 20-8 5-17-15-11-20ZM-12 45c14-3 13 21 5 23-11 3-13-20-5-23ZM-1 75c11-6 16 8 9 12-6 3-14-6-9-12Z" fill="#c69950"/>
   </g>
-  <g transform="translate(534 14) rotate(12)">
+  <g transform="translate(533 14) rotate(12)">
     <use href="#kernel" fill="#dcae65"/>
     <path d="M-6 10c-8 8-12 21-10 27 6-5 10-18 10-27ZM13 48c4 12 3 23-4 32 2-10 3-20 4-32Z" fill="#f3cf89"/>
   </g>
