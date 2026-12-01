@@ -1,4 +1,5 @@
 import { demoProducts, demoServices, demoSite } from '../data/demo';
+import { products } from '../data/products';
 import { supabase } from '../lib/supabase';
 import type { ContentKind, ContentRow, StoredImage } from '../types/cms';
 import type { EditorialImage, Entry, Site } from '../types/content';
@@ -78,6 +79,11 @@ export const content = {
   },
 
   async list(collection: Collection, id?: string): Promise<Entry[]> {
+    if (collection === 'product') {
+      if (!id) return products;
+      const product = products.find((entry) => entry.id === id);
+      if (product) return [product];
+    }
     if (!supabase) return collections[collection].filter((entry) => !id || entry.id === id);
     const kind = collection === 'product' ? 'product' : 'service';
     const [rows, categories] = await Promise.all([

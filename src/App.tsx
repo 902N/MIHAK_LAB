@@ -5,6 +5,7 @@ import BrandStory from './pages/BrandStory';
 import { Collection, CollectionDetail } from './pages/Collection';
 import Contact from './pages/Contact';
 import Home from './pages/Home';
+import ProductCatalog from './pages/ProductCatalog';
 import AdminLayout from './pages/admin/AdminLayout';
 import Login from './pages/admin/Login';
 import ContentEditor from './pages/admin/ContentEditor';
@@ -36,18 +37,17 @@ const router = createBrowserRouter([{
       { index: true, loader: () => content.list('product'), Component: Home },
       { path: 'brand-story', Component: BrandStory },
       { path: 'contact', Component: Contact },
-      ...(['product', 'lab-service'] as const).flatMap((collection) => [
-        { path: collection, loader: () => content.list(collection), element: <Collection collection={collection} /> },
-        {
-          path: collection + '/:id',
-          loader: async ({ params }: { params: { id?: string } }) => {
-            const entry = await content.entry(collection, params.id ?? '');
-            if (!entry) throw new Response('Not found', { status: 404 });
-            return entry;
-          },
-          element: <CollectionDetail collection={collection} />,
+      { path: 'product', Component: ProductCatalog },
+      { path: 'lab-service', loader: () => content.list('lab-service'), Component: Collection },
+      ...(['product', 'lab-service'] as const).map((collection) => ({
+        path: collection + '/:id',
+        loader: async ({ params }: { params: { id?: string } }) => {
+          const entry = await content.entry(collection, params.id ?? '');
+          if (!entry) throw new Response('Not found', { status: 404 });
+          return entry;
         },
-      ]),
+        element: <CollectionDetail collection={collection} />,
+      })),
       { path: '*', loader: () => { throw new Response('Not found', { status: 404 }); } },
     ],
   }],

@@ -11,7 +11,7 @@ export const demoSite: Site = {
   notice: '시연용 콘텐츠 · 공식 정보는 추후 등록됩니다.',
   hero: { title: 'A Study in\nQuiet Forms.', summary: '형태와 소재, 그리고 그 사이의 여백.', image: hero },
   story: { summary: '같은 형태도 소재와 빛이 달라지면 다른 인상을 남깁니다. 표면과 곡선을 따라 그 차이를 살펴봅니다.', image: paper },
-  products: { summary: '도자기, 종이, 석재의 표면을 살펴보는 시연 컬렉션입니다.' },
+  products: { summary: '쌀을 로스팅해 만든 Ricepresso와 매일 먹는 밥을 위한 Balance Mi를 만나보세요.' },
   lab: { summary: '소재와 형태를 비교하는 연구 주제를 살펴보세요.', image: olive },
   homeContact: { summary: '프로젝트의 소재, 형태, 협업 방향에 관해 문의할 수 있습니다.' },
   contact: {

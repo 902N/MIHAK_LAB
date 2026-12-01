@@ -1,22 +1,20 @@
-import { useLoaderData, useRouteLoaderData } from 'react-router-dom';
+import { useLoaderData } from 'react-router-dom';
 import { Action, EntryGrid, PageIntro, Picture } from '../components/Editorial';
 import LabServiceCategories from '../components/LabServiceCategories';
-import type { Collection as CollectionId, content } from '../services/content';
+import type { Collection as CollectionId } from '../services/content';
 import type { Entry } from '../types/content';
 
 const titles = { product: 'Product', 'lab-service': 'Lab Service' };
 
-export function Collection({ collection }: { collection: CollectionId }) {
-  const site = useRouteLoaderData<Awaited<ReturnType<typeof content.site>>>('site')!;
+export function Collection() {
   const entries = useLoaderData<Entry[]>();
-  const summary = collection === 'product' ? site.products?.summary : '분석을 원하는 서비스를 선택해주세요';
 
   return (
     <>
-      <PageIntro title={titles[collection]} subtitle={summary} />
-      <section className="shell detail-stack" aria-label={titles[collection]}>
-        {collection === 'lab-service' && <LabServiceCategories />}
-        {(collection === 'product' || entries.length > 0) && <EntryGrid entries={entries} path={'/' + collection} />}
+      <PageIntro title="Lab Service" subtitle="분석을 원하는 서비스를 선택해주세요" />
+      <section className="shell detail-stack" aria-label="Lab Service">
+        <LabServiceCategories />
+        {entries.length > 0 && <EntryGrid entries={entries} path="/lab-service" />}
       </section>
     </>
   );
