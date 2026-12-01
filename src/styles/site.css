@@ -55,18 +55,20 @@ h2 { font-size: clamp(2.75rem, 5.8vw, 5.3rem); letter-spacing: -.045em; }
 .hero > .image-frame:hover img { transform: none; }
 .hero-content {
   display: grid;
-  justify-items: start;
-  gap: 1.1rem;
-  padding: clamp(1.5rem, 4vw, 3rem);
+  justify-items: center;
+  gap: clamp(.9rem, 2vw, 1.3rem);
+  padding: clamp(1.5rem, 3vw, 2.6rem) clamp(.75rem, 4vw, 3rem);
+  background: linear-gradient(155deg, #f5f5ed, var(--color-green-panel) 65%);
+  text-align: center;
 }
 .hero h1 {
   color: var(--color-green-ink);
-  font: 720 clamp(1.15rem, 2.65vw, 2.4rem)/1.35 var(--font-sans);
+  font: 680 clamp(1.1rem, 2.1vw, 1.95rem)/1.4 var(--font-sans);
   letter-spacing: -.055em;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; }
 .hero-actions .action:first-child { background: var(--color-dark); border-color: var(--color-dark); color: white; }
 .hero-actions .action:first-child:hover { background: var(--color-ink); }
 
@@ -75,7 +77,7 @@ h2 { font-size: clamp(2.75rem, 5.8vw, 5.3rem); letter-spacing: -.045em; }
 .action:disabled { opacity: .55; cursor: default; }
 .action-light:hover { background: var(--color-paper); color: var(--color-ink); }
 
-.home-sections { display: grid; gap: clamp(2rem, 5vw, 4.5rem); padding-block: clamp(2.5rem, 6vw, 5rem); }
+.home-sections { display: grid; gap: clamp(2rem, 5vw, 4.5rem); padding-block: clamp(2.25rem, 4.5vw, 4rem); }
 .home-explore { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .home-explore section {
   display: grid;
@@ -216,7 +218,7 @@ h2 { font-size: clamp(2.75rem, 5.8vw, 5.3rem); letter-spacing: -.045em; }
   .lab-categories svg { width: 2.8rem; height: 2.8rem; }
   .hero > .image-frame { aspect-ratio: 16 / 9; }
   .hero-content { padding-inline: .75rem; }
-  .hero h1 { font-size: clamp(.65rem, 3.2vw, 1.15rem); }
+  .hero h1 { font-size: clamp(.65rem, 3.05vw, 1.05rem); }
   .home-explore, .home-page .entry-grid { grid-template-columns: minmax(0, 1fr); }
   .story-block, .story-reverse, .contact-layout, .entry-grid, .contact-form { grid-template-columns: minmax(0, 1fr); }
   .story-reverse > .image-frame { grid-column: 1; }
