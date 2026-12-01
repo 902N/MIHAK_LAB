@@ -13,10 +13,7 @@ export default function Home() {
       <section className="shell hero" aria-labelledby="home-title">
         <Picture image={{ src: '/images/mihak-landscape.webp', alt: '초록 언덕과 논 사이로 개울이 흐르는 풍경 일러스트' }} eager />
         <div className="hero-content">
-          <div>
-            <h1 id="home-title">{hero?.title || '쌀로 만든 커피, 매일 먹는 밥.'}</h1>
-            <p>{hero?.summary || '미학연구소는 쌀의 맛과 질감을 연구해 일상에서 즐길 수 있는 제품을 만듭니다.'}</p>
-          </div>
+          <h1 id="home-title">쌀(米)의 본질에 과학을 더해 일상의 미학(美學)을 연구합니다</h1>
           <div className="hero-actions">
             <Action to="/product">제품 둘러보기</Action>
             <Action to="/brand-story">{hero?.button || '브랜드 소개'}</Action>
