@@ -10,12 +10,12 @@ export const demoSite: Site = {
   englishName: 'MIHAK LAB',
   notice: '시연용 콘텐츠 · 공식 정보는 추후 등록됩니다.',
   hero: { title: 'A Study in\nQuiet Forms.', summary: '형태와 소재, 그리고 그 사이의 여백.', image: hero },
-  story: { summary: '브랜드가 지향하는 가치와 이야기를 소개하는 공간입니다.', image: paper },
-  products: { summary: '형태와 질감을 중심으로 구성한 시연용 제품 컬렉션입니다.' },
-  lab: { summary: '연구 분야와 프로젝트를 소개하는 공간입니다.', image: olive },
-  homeContact: { summary: '비즈니스 및 협업 문의를 위한 공간입니다.' },
+  story: { summary: '같은 형태도 소재와 빛이 달라지면 다른 인상을 남깁니다. 표면과 곡선을 따라 그 차이를 살펴봅니다.', image: paper },
+  products: { summary: '도자기, 종이, 석재의 표면을 살펴보는 시연 컬렉션입니다.' },
+  lab: { summary: '소재와 형태를 비교하는 연구 주제를 살펴보세요.', image: olive },
+  homeContact: { summary: '프로젝트의 소재, 형태, 협업 방향에 관해 문의할 수 있습니다.' },
   contact: {
-    summary: '비즈니스 및 협업 문의를 위한 공간입니다.',
+    summary: '프로젝트의 소재, 형태, 협업 방향에 관해 문의할 수 있습니다.',
     address: '',
     phone: '',
     email: '',
@@ -23,8 +23,8 @@ export const demoSite: Site = {
     social: [] as { label: string; href: string }[],
   },
   storySections: [
-    { id: 'form-material', title: 'Form & Material', summary: '기업 소개와 브랜드 철학이 등록될 자리입니다.', image: paper },
-    { id: 'vision-values', title: 'Vision & Values', summary: '브랜드의 비전과 핵심 가치가 등록될 자리입니다.', image: stone },
+    { id: 'form-material', title: 'Form & Material', summary: '종이의 접힌 모서리와 도자기의 둥근 표면은 빛을 서로 다른 방식으로 받아들입니다. 한 장면 안에 놓인 소재를 관찰하며 형태와 표면의 관계를 살펴봅니다.', image: paper },
+    { id: 'vision-values', title: 'Light & Surface', summary: '부드러운 빛 아래에서는 곡선이 드러나고, 비스듬한 빛 아래에서는 표면의 결이 선명해집니다. 빛의 방향에 따라 달라지는 질감을 비교합니다.', image: stone },
   ],
 };
 
@@ -53,13 +53,13 @@ export const demoServices: Entry[] = [
   {
     id: 'material-study', title: 'Material Study', category: '소재 연구', image: olive, gallery: [paper],
     summary: '소재와 표면에 관한 연구 분야를 보여주는 예시입니다.',
-    description: '실제 서비스 범위와 연구 분야는 추후 등록됩니다.',
+    description: '연구 주제를 설명하는 예시입니다. 실제 프로젝트 범위는 협의가 필요합니다.',
     highlights: ['소재 비교', '표면과 빛'],
   },
   {
     id: 'form-study', title: 'Form Study', category: '형태 연구', image: paper,
     summary: '형태와 구성에 관한 연구 분야를 보여주는 예시입니다.',
-    description: '실제 서비스 범위와 연구 분야는 추후 등록됩니다.',
+    description: '연구 주제를 설명하는 예시입니다. 실제 프로젝트 범위는 협의가 필요합니다.',
     highlights: ['형태 탐색', '시각적 구성'],
   },
 ];

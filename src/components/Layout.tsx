@@ -72,6 +72,9 @@ export default function Layout() {
             {site.contact.email && <p>{site.contact.email}</p>}
           </div>
           <div>
+            <nav className="footer-links" aria-label="하단 메뉴">
+              {navigation.map(([label, path]) => <Link key={path} to={path}>{label}</Link>)}
+            </nav>
             {site.notice && <p>{site.notice}</p>}
             {site.contact.social.map(({ label, href }) => <p key={href}><a href={href}>{label}</a></p>)}
             {site.contact.privacy?.trim() && <p><Link to="/contact#privacy">개인정보 수집 및 이용 안내</Link></p>}

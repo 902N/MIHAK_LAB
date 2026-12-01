@@ -18,7 +18,7 @@ export function Picture({ image, eager = false }: { image: EditorialImage; eager
 export function PageIntro({ title, subtitle, image }: { title: string; subtitle?: string; image?: EditorialImage }) {
   return (
     <section className="shell page-intro">
-      <h1 lang="en">{title}</h1>
+      <h1>{title}</h1>
       {subtitle && <p>{subtitle}</p>}
       {image && <Picture image={image} eager />}
     </section>
@@ -36,8 +36,8 @@ export function EntryGrid({ entries, path, heading: Heading = 'h2' }: {
         <Link className="entry-card" key={entry.id} to={path + '/' + entry.id}>
           <Picture image={entry.image} />
           <div className="card-title"><Heading>{entry.title}</Heading><span aria-hidden="true">↗</span></div>
-          <p className="category">{entry.category}</p>
-          <p>{entry.summary}</p>
+          {entry.category && <p className="category">{entry.category}</p>}
+          {entry.summary && <p>{entry.summary}</p>}
         </Link>
       ))}
     </div>
