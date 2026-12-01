@@ -54,21 +54,19 @@ h2 { font-size: clamp(2.75rem, 5.8vw, 5.3rem); letter-spacing: -.045em; }
 .hero > .image-frame img { object-position: center; }
 .hero > .image-frame:hover img { transform: none; }
 .hero-content {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1.5rem;
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
   padding: clamp(1.5rem, 4vw, 3rem);
 }
 .hero h1 {
   color: var(--color-green-ink);
-  font: 720 clamp(1.9rem, 4vw, 3.65rem)/1.26 var(--font-sans);
+  font: 720 clamp(1.15rem, 2.65vw, 2.4rem)/1.35 var(--font-sans);
   letter-spacing: -.055em;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.hero p { margin-top: .85rem; font-size: clamp(.9rem, 1.5vw, 1.05rem); }
-.hero-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: .65rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
 .hero-actions .action:first-child { background: var(--color-dark); border-color: var(--color-dark); color: white; }
 .hero-actions .action:first-child:hover { background: var(--color-ink); }
 
@@ -200,7 +198,6 @@ h2 { font-size: clamp(2.75rem, 5.8vw, 5.3rem); letter-spacing: -.045em; }
 
 @media (max-width: 850px) {
   .page-intro-panel { align-items: start; flex-direction: column; }
-  .hero-content { flex-direction: column; align-items: flex-start; }
   .entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
@@ -218,6 +215,8 @@ h2 { font-size: clamp(2.75rem, 5.8vw, 5.3rem); letter-spacing: -.045em; }
   .lab-categories li:last-child { grid-column: 1 / -1; }
   .lab-categories svg { width: 2.8rem; height: 2.8rem; }
   .hero > .image-frame { aspect-ratio: 16 / 9; }
+  .hero-content { padding-inline: .75rem; }
+  .hero h1 { font-size: clamp(.65rem, 3.2vw, 1.15rem); }
   .home-explore, .home-page .entry-grid { grid-template-columns: minmax(0, 1fr); }
   .story-block, .story-reverse, .contact-layout, .entry-grid, .contact-form { grid-template-columns: minmax(0, 1fr); }
   .story-reverse > .image-frame { grid-column: 1; }
