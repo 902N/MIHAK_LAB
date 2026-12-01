@@ -15,13 +15,20 @@ export function Picture({ image, eager = false }: { image: EditorialImage; eager
   );
 }
 
-export function PageIntro({ title, subtitle, image }: { title: string; subtitle?: string; image?: EditorialImage }) {
+export function PageIntro({ title, subtitle, image, children }: {
+  title: string; subtitle?: string; image?: EditorialImage; children?: ReactNode;
+}) {
   return (
-    <section className="shell page-intro">
-      <h1>{title}</h1>
-      {subtitle && <p>{subtitle}</p>}
+    <header className="shell page-intro">
+      <div className="page-intro-panel">
+        <div>
+          <h1>{title}</h1>
+          {subtitle && <p>{subtitle}</p>}
+        </div>
+        {children}
+      </div>
       {image && <Picture image={image} eager />}
-    </section>
+    </header>
   );
 }
 

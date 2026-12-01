@@ -1,19 +1,15 @@
 import { Link } from 'react-router-dom';
-import { Action, Picture } from '../components/Editorial';
+import { Action, PageIntro, Picture } from '../components/Editorial';
 import { balanceMiLineup, products } from '../data/products';
 
 export default function ProductCatalog() {
   return (
     <div className="product-catalog">
-      <header className="shell catalog-intro">
-        <div>
-          <h1 lang="en">Products</h1>
-          <p>국내산 쌀로 만든 커피와 매일 먹는 밥을 위한 쌀 라인업을 소개합니다.</p>
-        </div>
+      <PageIntro title="Products" subtitle="국내산 쌀로 만든 커피와 매일 먹는 밥을 위한 쌀 라인업을 소개합니다.">
         <nav className="catalog-nav" aria-label="제품 바로가기">
           {products.map(({ id, title }) => <Link key={id} to={'#' + id}>{title} <span aria-hidden="true">↓</span></Link>)}
         </nav>
-      </header>
+      </PageIntro>
       <div className="shell catalog-products">
         {products.map((product, index) => (
           <section className="catalog-product" id={product.id} key={product.id} aria-labelledby={product.id + '-title'}>
