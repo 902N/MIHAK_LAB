@@ -9,10 +9,10 @@ export const demoSite: Site = {
   name: '미학연구소',
   englishName: 'MIHAK LAB',
   notice: '시연용 콘텐츠 · 공식 정보는 추후 등록됩니다.',
-  hero: { title: 'A Study in\nQuiet Forms.', summary: '형태와 소재, 그리고 그 사이의 여백.', image: hero },
-  story: { summary: '같은 형태도 소재와 빛이 달라지면 다른 인상을 남깁니다. 표면과 곡선을 따라 그 차이를 살펴봅니다.', image: paper },
+  hero: { title: '쌀로 만든 커피, 매일 먹는 밥.', summary: '미학연구소는 쌀의 맛과 질감을 연구해 일상에서 즐길 수 있는 제품을 만듭니다.', image: hero },
+  story: { summary: '밥을 줄이지 않고, 밥을 바꿉니다. 미학연구소가 쌀의 가능성을 연구하는 방법을 소개합니다.', image: paper },
   products: { summary: '쌀을 로스팅해 만든 Ricepresso와 매일 먹는 밥을 위한 Balance Mi를 만나보세요.' },
-  lab: { summary: '소재와 형태를 비교하는 연구 주제를 살펴보세요.', image: olive },
+  lab: { summary: '성분분석, 기능성 평가, 물성평가, 이화학 분석부터 맞춤형 R&D까지 연구 서비스를 살펴보세요.', image: olive },
   homeContact: { summary: '프로젝트의 소재, 형태, 협업 방향에 관해 문의할 수 있습니다.' },
   contact: {
     summary: '프로젝트의 소재, 형태, 협업 방향에 관해 문의할 수 있습니다.',
