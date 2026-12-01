@@ -1,5 +1,6 @@
 import { useLoaderData, useRouteLoaderData } from 'react-router-dom';
 import { Action, EntryGrid, PageIntro, Picture } from '../components/Editorial';
+import LabServiceCategories from '../components/LabServiceCategories';
 import type { Collection as CollectionId, content } from '../services/content';
 import type { Entry } from '../types/content';
 
@@ -8,13 +9,14 @@ const titles = { product: 'Product', 'lab-service': 'Lab Service' };
 export function Collection({ collection }: { collection: CollectionId }) {
   const site = useRouteLoaderData<Awaited<ReturnType<typeof content.site>>>('site')!;
   const entries = useLoaderData<Entry[]>();
-  const summary = collection === 'product' ? site.products?.summary : site.lab?.summary;
+  const summary = collection === 'product' ? site.products?.summary : '분석을 원하는 서비스를 선택해주세요';
 
   return (
     <>
       <PageIntro title={titles[collection]} subtitle={summary} />
       <section className="shell detail-stack" aria-label={titles[collection]}>
-        <EntryGrid entries={entries} path={'/' + collection} />
+        {collection === 'lab-service' && <LabServiceCategories />}
+        {(collection === 'product' || entries.length > 0) && <EntryGrid entries={entries} path={'/' + collection} />}
       </section>
     </>
   );
