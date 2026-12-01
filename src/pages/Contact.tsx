@@ -12,8 +12,12 @@ export default function Contact() {
   const [state, setState] = useState<State>('idle');
   const pending = useRef(false);
   const { address, phone, email, hours, social, privacy } = site.contact;
-  const details = [['주소', address], ['전화번호', phone], ['이메일', email], ['운영시간', hours]]
-    .filter(([, value]) => value);
+  const details = [
+    { label: '주소', value: address },
+    { label: '전화번호', value: phone, href: 'tel:' + phone.replace(/[^+0-9]/g, '') },
+    { label: '이메일', value: email, href: 'mailto:' + email },
+    { label: '운영시간', value: hours },
+  ].filter(({ value }) => value);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,31 +40,33 @@ export default function Contact() {
     <>
       <PageIntro title="Contact" subtitle={site.contact.summary} />
       <div className="shell contact-layout detail-stack">
-        <section>
+        <section className="contact-info">
           <h2>연락처</h2>
           <p>{site.name}</p>
           {details.length > 0
-            ? <dl>{details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-            : <p>공식 연락처는 추후 등록됩니다.</p>}
+            ? <dl>{details.map(({ label, value, href }) => <div key={label}>
+              <dt>{label}</dt><dd>{href ? <a href={href}>{value}</a> : value}</dd>
+            </div>)}</dl>
+            : null}
           {social.length > 0 && <ul>{social.map(({ label, href }) => <li key={href}><a href={href}>{label}</a></li>)}</ul>}
         </section>
-        <section>
-          <h2>문의 양식</h2>
+        <section className="contact-panel">
+          <h2>프로젝트 문의</h2>
           {!supabase && <p>시연용 양식입니다. 예시 값을 사용해 주세요. 입력 내용은 전송되거나 저장되지 않습니다.</p>}
           {supabase && !privacy?.trim() ? <p>온라인 문의는 준비 중입니다.</p> :
             <form className="contact-form" onChange={() => { if (!pending.current) setState('idle'); }} onSubmit={submit}>
-              <label>이름 <input name="name" required maxLength={80} autoComplete={supabase ? 'name' : 'off'} /></label>
+              <label>이름 (필수) <input name="name" required maxLength={80} autoComplete={supabase ? 'name' : 'off'} /></label>
               <label>소속 또는 회사명 <input name="organization" maxLength={120} autoComplete={supabase ? 'organization' : 'off'} /></label>
-              <label>이메일 <input name="email" required type="email" maxLength={254} autoComplete={supabase ? 'email' : 'off'} /></label>
+              <label>이메일 (필수) <input name="email" required type="email" maxLength={254} autoComplete={supabase ? 'email' : 'off'} /></label>
               <label>전화번호 <input name="phone" type="tel" maxLength={30} autoComplete={supabase ? 'tel' : 'off'} /></label>
-              <label className="full-field">문의 유형
+              <label className="full-field">문의 유형 (필수)
                 <select name="type" required defaultValue="">
                   <option value="" disabled>선택해 주세요</option>
                   <option>비즈니스</option><option>협업</option><option>기타</option>
                 </select>
               </label>
-              <label className="full-field">문의 제목 <input name="subject" required maxLength={160} /></label>
-              <label className="full-field">문의 내용 <textarea name="message" required rows={5} maxLength={3000} /></label>
+              <label className="full-field">문의 제목 (필수) <input name="subject" required maxLength={160} /></label>
+              <label className="full-field">문의 내용 (필수) <textarea name="message" required rows={5} maxLength={3000} /></label>
               <div className="form-trap" aria-hidden="true"><label>웹사이트<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
               {privacy && <details id="privacy" className="full-field" open>
                 <summary>개인정보 수집 및 이용 안내</summary><p className="admin-multiline">{privacy}</p>
