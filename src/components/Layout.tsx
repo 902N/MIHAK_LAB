@@ -58,7 +58,7 @@ export default function Layout() {
   return (
     <div className="public-site" style={theme}>
       <a className="skip-link" href="#content">본문 바로가기</a>
-      <Header key={location.key} name={site.englishName} logo={site.logo} />
+      <Header key={location.key} name={site.name} />
       <main id="content" tabIndex={-1}><Outlet /></main>
       <footer className="site-footer">
         <div className="shell footer-inner">
@@ -93,7 +93,7 @@ function Wordmark({ name, logo }: { name: string; logo?: EditorialImage }) {
   </Link>;
 }
 
-function Header({ name, logo }: { name: string; logo?: EditorialImage }) {
+function Header({ name }: { name: string }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -104,7 +104,7 @@ function Header({ name, logo }: { name: string; logo?: EditorialImage }) {
       }
     }}>
       <div className="shell nav-inner">
-        <Wordmark name={name} logo={logo} />
+        <Wordmark name={name} logo={{ src: '/images/mihak-wordmark.svg', alt: '미학연구소' }} />
         <button className="nav-toggle" type="button" aria-expanded={open} aria-controls="site-navigation"
           aria-label={open ? '메뉴 닫기' : '메뉴 열기'} onClick={() => setOpen(!open)}>
           <span /><span />
